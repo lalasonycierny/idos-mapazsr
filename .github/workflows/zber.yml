@@ -48,7 +48,7 @@ jobs:
           ZSR_KEEP_DAYS: ${{ vars.ZSR_KEEP_DAYS }}
         run: python zsr_monitor.py ci
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
