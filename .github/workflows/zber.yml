@@ -49,13 +49,6 @@ jobs:
           ZSR_KEEP_DAYS: ${{ vars.ZSR_KEEP_DAYS }}
         run: python zsr_monitor.py ci
 
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: docs
-
-      - id: deploy
-        uses: actions/deploy-pages@v5
-
       - name: Uloz databazu do vetvy data (jediny commit, historia sa neprodukuje)
         run: |
           rm -rf /tmp/datarepo && mkdir /tmp/datarepo
@@ -68,3 +61,10 @@ jobs:
           git commit -q -m "databaza $(date -u +%FT%TZ)"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push -q --force origin data
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
