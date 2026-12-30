@@ -1,2 +1,2 @@
 requests>=2.31
-tzdata>=2024.1
+tzdata>=2026.6
